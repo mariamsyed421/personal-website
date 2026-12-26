@@ -35,7 +35,7 @@ export default function Home() {
 
       <div className="mt-8 flex justify-center">
         <Link href="/projects" className={pill + " w-fit"}>
-          See my projects <FiArrowRight size={18} />
+          Projects <FiArrowRight size={18} />
         </Link>
       </div>
     </main>

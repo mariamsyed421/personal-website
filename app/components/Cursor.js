@@ -1,15 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { motion } from "motion/react";
 
 export default function Cursor() {
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const springX = useSpring(x, { stiffness: 1000, damping: 50, mass: 0.5 });
-  const springY = useSpring(y, { stiffness: 1000, damping: 50, mass: 0.5 });
-
-  const [hovering, setHovering] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [petals, setPetals] = useState([]);
 
@@ -21,9 +15,6 @@ export default function Cursor() {
     setEnabled(true);
 
     const move = (e) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
-
       // only drop petals when the mouse is moving fast
       const dist = Math.hypot(e.clientX - last.current.x, e.clientY - last.current.y);
       last.current = { x: e.clientX, y: e.clientY };
@@ -45,15 +36,12 @@ export default function Cursor() {
         }, 1400);
       }
     };
-    const over = (e) => setHovering(!!e.target.closest("a, button"));
 
     window.addEventListener("mousemove", move);
-    window.addEventListener("mouseover", over);
     return () => {
       window.removeEventListener("mousemove", move);
-      window.removeEventListener("mouseover", over);
     };
-  }, [x, y]);
+  }, []);
 
   if (!enabled) return null;
 
@@ -72,13 +60,6 @@ export default function Cursor() {
           </svg>
         </motion.div>
       ))}
-
-      <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-50 rounded-full bg-pink-300/40 blur-md"
-        style={{ x: springX, y: springY, translateX: "-50%", translateY: "-50%" }}
-        animate={{ width: hovering ? 64 : 28, height: hovering ? 64 : 28 }}
-        transition={{ type: "spring", stiffness: 300, damping: 25 }}
-      />
     </>
   );
 }
