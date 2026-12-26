@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 export default function Carousel({ images, name }) {
@@ -12,8 +12,25 @@ export default function Carousel({ images, name }) {
   const prev = () => setIndex((index - 1 + slides.length) % slides.length);
   const next = () => setIndex((index + 1) % slides.length);
 
+  // swipe support for phones
+  const touchStartX = useRef(null);
+  const onTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartX.current;
+    if (diff > 40) prev();
+    if (diff < -40) next();
+    touchStartX.current = null;
+  };
+
   return (
-    <div className="group relative aspect-video overflow-hidden rounded-xl bg-pink-50">
+    <div
+      className="group relative aspect-video overflow-hidden rounded-xl bg-pink-50"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+    >
       <div
         className="flex h-full transition-transform duration-500 ease-out"
         style={{ transform: `translateX(-${index * 100}%)` }}
@@ -33,14 +50,14 @@ export default function Carousel({ images, name }) {
         <>
           <button
             onClick={prev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
+            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
             aria-label="Previous screenshot"
           >
             <FiChevronLeft size={18} />
           </button>
           <button
             onClick={next}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
             aria-label="Next screenshot"
           >
             <FiChevronRight size={18} />
