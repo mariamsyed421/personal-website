@@ -16,12 +16,12 @@ export default function Home() {
 
       <section
         id="about"
-        className="bg-white/60 backdrop-blur-xl border border-white rounded-2xl p-8 shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
+        className="bg-white/70 backdrop-blur-xl border border-white rounded-2xl p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
       >
         <h2 className="text-2xl font-semibold">About</h2>
         <p className="mt-3 text-base text-gray-500 leading-relaxed">
           I’m a student at the University of Texas at Dallas pursuing a double major in Computer Science and Cognitive Science, with concentrations in Human-Computer Interaction and AI/Computational Modeling. I’m interested in building full-stack applications and designing technology that can improve the way people learn and work. Feel free to reach out to me at{" "}
-          <a href="mailto:mariam.syed@utdallas.edu" className="underline underline-offset-4">mariam.syed@utdallas.edu</a>.
+          <a href="mailto:mariam.syed@utdallas.edu" className="underline underline-offset-4 decoration-[#e0688a]">mariam.syed@utdallas.edu</a>.
         </p>
         <div className="mt-6 flex flex-wrap gap-4 text-base">
           <a href="https://github.com/mariamsyed421" target="_blank" className={pill}>

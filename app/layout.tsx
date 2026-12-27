@@ -30,7 +30,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-slate-200/40 blur-3xl" />
           <div className="absolute top-1/3 -right-40 w-[450px] h-[450px] rounded-full bg-white/70 blur-3xl" />
           <div className="absolute -bottom-40 left-1/4 w-[500px] h-[500px] rounded-full bg-slate-100/60 blur-3xl" />
-          <div className="absolute inset-0 bg-grid" />
         </div>
         {/* <Cursor /> */}
         <Navbar />

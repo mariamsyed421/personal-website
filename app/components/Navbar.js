@@ -15,7 +15,7 @@ export default function Navbar() {
         {active && (
           <motion.span
             layoutId="underline"
-            className="absolute left-0 bottom-0 h-0.5 w-full bg-current"
+            className="absolute left-0 bottom-0 h-0.5 w-full bg-[#e0688a]"
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
           />
         )}

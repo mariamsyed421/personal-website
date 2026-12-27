@@ -69,7 +69,7 @@ export default function Experience() {
         {experiences.map((exp) => (
           <div
             key={exp.role + exp.org}
-            className="bg-white/60 backdrop-blur-xl border border-white rounded-2xl p-6 flex gap-5 shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
+            className="bg-white/70 backdrop-blur-xl border border-white rounded-2xl p-6 flex gap-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
           >
             <img
               src={exp.logo}

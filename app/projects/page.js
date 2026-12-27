@@ -108,7 +108,7 @@ export default function Projects() {
         {projects.map((project) => (
           <div
             key={project.name}
-            className="bg-white/60 backdrop-blur-xl border border-white rounded-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
+            className="bg-white/70 backdrop-blur-xl border border-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
           >
             <Carousel images={project.images} name={project.name} />
 
