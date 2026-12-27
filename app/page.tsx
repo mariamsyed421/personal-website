@@ -15,7 +15,7 @@ export default function Home() {
       </section>
 
       <div className="relative">
-      <img src="/doodles/tulips.png" alt="" className="absolute right-10 -top-[70px] h-20" />
+      <img src="/doodles/tulips.png" alt="" className="absolute right-6 -top-[34px] h-10 md:right-10 md:-top-[70px] md:h-20" />
       <section
         id="about"
         className="bg-white/70 backdrop-blur-xl border border-white rounded-2xl p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)]"

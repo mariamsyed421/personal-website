@@ -59,7 +59,7 @@ const projects = [
   },
   {
     name: "Doorstep",
-    tech: ["TypeScript", "React", "Next.js", "Tailwind", "Supabase", "Photon API", "NVIDIA Nemotron"],
+    tech: ["TypeScript", "React", "Tailwind", "Supabase", "Photon API", "NVIDIA Nemotron"],
     points: [
       "A full-stack outreach platform helping responders **prioritize and contact at-risk residents** after natural disasters",
       "Implemented NVIDIA's Nemotron to interpret resident replies and flag urgent requests",
