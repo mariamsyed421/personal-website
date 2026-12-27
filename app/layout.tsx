@@ -26,11 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <div className="fixed inset-0 -z-10 overflow-hidden bg-[#f7f8fa]">
-          <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-slate-200/40 blur-3xl" />
-          <div className="absolute top-1/3 -right-40 w-[450px] h-[450px] rounded-full bg-white/70 blur-3xl" />
-          <div className="absolute -bottom-40 left-1/4 w-[500px] h-[500px] rounded-full bg-slate-100/60 blur-3xl" />
-        </div>
+        <div className="fixed inset-0 -z-10 bg-[#f1f3f6]" />
         {/* <Cursor /> */}
         <Navbar />
         {children}
