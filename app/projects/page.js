@@ -5,11 +5,12 @@ import Carousel from "../components/Carousel";
 const projects = [
   {
     name: "Socratic",
-    tech: ["React", "Next.js", "Tailwind", "LangChain", "Pinecone", "Node.js", "PostgreSQL"],
+    tech: ["React", "Next.js", "Tailwind", "LangChain", "Pinecone", "Node.js", "Express", "PostgreSQL", "Gemini API", "AWS EC2", "AWS S3"],
     points: [
-      "Developed **Socratic**, an AI tutoring web app personalized to each student’s course materials, on a team of 4",
-      "Led **UI/UX and frontend development**, building chat, quiz, and progress interfaces in React, Next.js, and Tailwind",
+      "A **personalized AI tutoring app** that answers questions and generates quizzes from each student’s course materials using a RAG pipeline",
+      "Led **UI/UX and frontend development**, designing and building the chat, quiz, and dashboard interfaces",
     ],
+    team: ["Snigdha Yellapu", "Amjad Khazem", "Aakash Bhagavathi"],
     images: [
       "/projects/socratic-1.jpg",
       "/projects/socratic-2.jpg",
@@ -22,12 +23,14 @@ const projects = [
     devpost: "",
   },
   {
-    name: "Memorabilia (WEHack 2026)",
+    name: "Memorabilia",
     tech: ["Python", "React", "Next.js", "FastAPI", "Supabase/pgvector", "OpenAI API"],
     points: [
-      "Built a **multi-agent AI system** connecting immigrant oral histories into a searchable archive",
-      "Vectorized **100+ immigrant oral histories across 44 countries** using OpenAI embeddings for semantic search",
+      "An interactive AI archive where people can **explore immigrant oral histories** by community and era",
+      "Includes oral histories across 40+ countries, with embeddings for semantic search",
+      "Uses an agentic workflow to tag and embed new stories, search the archive, and write summaries",
     ],
+    team: ["Maha Syeda", "Tejasvi Annamaraju", "Megan Tran"],
     images: [
       "/projects/memorabilia-1.jpg",
       "/projects/memorabilia-2.jpg",
@@ -41,10 +44,10 @@ const projects = [
   },
   {
     name: "Adaptive Python Tutor Environment",
-    tech: ["Next.js", "FastAPI", "Firebase", "Gemini API", "Pyodide"],
+    tech: ["React", "Next.js", "Tailwind", "FastAPI", "Firebase", "Gemini API", "Pyodide"],
     points: [
-      "Built a **web-based Python tutor** with real-time execution feedback and in-browser error diagnostics",
-      "Designed a **hybrid grading pipeline** combining exact-match and LLM-based scoring across a **60-question bank**",
+      "An online tutoring platform where students write and run Python code with **adaptive LLM feedback**, hints, and grading",
+      "Built at CMU OAK Lab to explore how feedback affects learner behavior, extending an earlier version used in a study with 300 participants",
     ],
     images: [
       "/projects/python-tutor-2.jpg",
@@ -56,11 +59,13 @@ const projects = [
   },
   {
     name: "Doorstep",
-    tech: ["TypeScript", "React", "Supabase", "Photon API", "NVIDIA Nemotron"],
+    tech: ["TypeScript", "React", "Next.js", "Tailwind", "Supabase", "Photon API", "NVIDIA Nemotron"],
     points: [
-      "Built a **full-stack outreach platform** helping responders prioritize and contact at-risk residents after disasters",
-      "Used **NVIDIA's Nemotron** to interpret resident replies, including non-English messages, and **flag urgent requests**",
+      "A full-stack outreach platform helping responders **prioritize and contact at-risk residents** after natural disasters",
+      "Implemented NVIDIA's Nemotron to interpret resident replies and flag urgent requests",
+      "Integrated the Photon API to send and receive texts with residents",
     ],
+    team: ["Jiya Khurana", "Harleen Gill", "Pranay Chintakunta"],
     images: [
       "/projects/doorstep-2.jpg",
       "/projects/doorstep-3.jpg",
@@ -75,8 +80,9 @@ const projects = [
     name: "OAK Lab Tutor Engine",
     tech: ["JavaScript", "HTML/CSS", "Qualtrics JavaScript API"],
     points: [
-      "Built a **subject-adaptable JavaScript tutor engine** with built-in feedback, configured through a JSON schema",
-      "Designed for **zero-code adoption**, letting researchers deploy custom question banks by editing one config",
+      "A **reusable tutor template** that allows researchers to create practice activities for any subject",
+      "Supports custom question banks with adaptive LLM feedback, integrated within Qualtrics",
+      "Made for ongoing CMU OAK Lab classroom studies",
     ],
     images: [
       "/projects/oak-4.jpg",
@@ -102,7 +108,10 @@ export default function Projects() {
   return (
     <main className="w-full max-w-4xl mx-auto px-6 py-16">
 
-      <h1 className="text-3xl font-semibold">Projects</h1>
+      <h1 className="flex items-center gap-3 text-3xl font-semibold">
+        Projects
+        <img src="/doodles/code.png" alt="" className="h-7" />
+      </h1>
 
       <div className="mt-10 flex flex-col gap-8">
         {projects.map((project) => (
@@ -116,7 +125,7 @@ export default function Projects() {
               <h2 className="text-lg font-medium">{project.name}</h2>
 
               <p className="mt-1 text-sm text-gray-600">
-                {project.tech.join(" · ")}
+                Tech stack: {project.tech.join(", ")}
               </p>
 
               <ul className="mt-4 list-disc pl-5 text-sm text-gray-500 leading-relaxed space-y-1">
@@ -124,6 +133,12 @@ export default function Projects() {
                   <li key={point}>{withBold(point)}</li>
                 ))}
               </ul>
+
+              {project.team && (
+                <p className="mt-3 text-sm text-gray-500">
+                  Team: {project.team.join(", ")}
+                </p>
+              )}
 
               {(project.github || project.devpost) && (
                 <div className="mt-5 flex gap-3 text-sm">
