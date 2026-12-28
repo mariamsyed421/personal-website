@@ -50,8 +50,8 @@ const projects = [
       "Built at CMU OAK Lab to explore how feedback affects learner behavior, extending an earlier version used in a study with 300 participants",
     ],
     images: [
-      "/projects/python-tutor-2.jpg",
       "/projects/python-tutor-3.jpg",
+      "/projects/python-tutor-2.jpg",
       "/projects/python-tutor-1.jpg",
     ],
     github: "https://github.com/mariamsyed421/python-learning",
@@ -77,7 +77,7 @@ const projects = [
     devpost: "",
   },
   {
-    name: "OAK Lab Tutor Engine",
+    name: "OAK Lab Tutor Template",
     tech: ["JavaScript", "HTML/CSS", "Qualtrics JavaScript API"],
     points: [
       "A **reusable tutor template** that allows researchers to create practice activities for any subject",
@@ -122,7 +122,7 @@ export default function Projects() {
             <Carousel images={project.images} name={project.name} />
 
             <div className="p-2 pt-5">
-              <h2 className="text-lg font-medium">{project.name}</h2>
+              <h2 className="text-lg font-semibold">{project.name}</h2>
 
               <p className="mt-1 text-sm text-gray-600">
                 Tech stack: {project.tech.join(", ")}
